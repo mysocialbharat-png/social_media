@@ -168,7 +168,7 @@ export function PostFeed() {
     <div className="min-h-screen">
       {/* Mobile layout (< 768px) */}
       <div className="md:hidden">
-        <div className="px-2 sm:px-3 space-y-3">
+        <div className="px-4 xs:px-4 sm:px-5 space-y-3 sm:space-y-4">
           {isRefreshing && (
             <div className="flex items-center justify-center py-2 bg-white rounded-lg border">
               <RefreshCw className="h-3 w-3 animate-spin mr-2 text-orange-600" />
@@ -178,7 +178,7 @@ export function PostFeed() {
 
           <PostCreation onPostCreated={handlePostCreated} />
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <div className="flex-1 min-w-0">
               <LanguageFilter selectedLanguages={selectedLanguages} onLanguageChange={setSelectedLanguages} />
             </div>
@@ -188,95 +188,135 @@ export function PostFeed() {
               size="sm"
               onClick={handleRefresh}
               disabled={isRefreshing}
-              className="flex-shrink-0 bg-transparent p-2 h-9 w-9"
+              className="flex-shrink-0 bg-transparent p-1.5 sm:p-2 h-8 w-8 sm:h-9"
             >
-              <RefreshCw className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
+              <RefreshCw className={`h-3 w-3 sm:h-4 sm:w-4 ${isRefreshing ? "animate-spin" : ""}`} />
             </Button>
 
             <Sheet open={mobileSidebarOpen} onOpenChange={setMobileSidebarOpen}>
               <SheetTrigger asChild>
-                <Button variant="outline" size="sm" className="flex-shrink-0 bg-transparent px-3 h-9">
-                  <TrendingUp className="h-4 w-4 mr-1" />
-                  <span className="text-xs">More</span>
+                <Button variant="outline" size="sm" className="flex-shrink-0 bg-transparent px-2 sm:px-3 h-8 sm:h-9">
+                  <TrendingUp className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1 sm:mr-1" />
+                  <span className="text-[10px] sm:text-xs">More</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[85vw] max-w-sm p-0">
+              <SheetContent side="right" className="w-[85vw] max-w-[300px] sm:max-w-sm p-0">
                 <div className="h-full flex flex-col">
-                  <div className="p-4 border-b bg-orange-50">
-                    <h2 className="text-lg font-semibold text-orange-900">Discover</h2>
+                  <div className="p-4 sm:p-5 border-b bg-gradient-to-r from-orange-50 to-orange-100">
+                    <h2 className="text-base sm:text-lg font-semibold text-orange-900">Discover More</h2>
+                    <p className="text-xs sm:text-sm text-orange-700 mt-1">Trending • Communities • Events</p>
                   </div>
-                  <div className="flex-1 overflow-y-auto">
-                    <Tabs defaultValue="trending" className="w-full">
-                      <div className="border-b bg-white sticky top-0 z-10">
-                        <TabsList className="grid w-full grid-cols-2 m-3 h-auto gap-1">
-                          <TabsTrigger value="trending" className="flex flex-col items-center py-2 px-1 text-xs">
-                            <TrendingUp className="h-4 w-4 mb-1" />
-                            <span>Trending</span>
-                          </TabsTrigger>
-                          <TabsTrigger value="communities" className="flex flex-col items-center py-2 px-1 text-xs">
-                            <Users className="h-4 w-4 mb-1" />
-                            <span>Groups</span>
-                          </TabsTrigger>
-                        </TabsList>
-                        <TabsList className="grid w-full grid-cols-2 mx-3 mb-3 h-auto gap-1">
-                          <TabsTrigger value="events" className="flex flex-col items-center py-2 px-1 text-xs">
-                            <Calendar className="h-4 w-4 mb-1" />
-                            <span>Events</span>
-                          </TabsTrigger>
-                          <TabsTrigger value="achievements" className="flex flex-col items-center py-2 px-1 text-xs">
-                            <Award className="h-4 w-4 mb-1" />
-                            <span>Stats</span>
-                          </TabsTrigger>
-                        </TabsList>
-                      </div>
 
-                      <div className="px-3 pb-4">
-                        <TabsContent value="trending" className="mt-4 space-y-4">
-                          <TrendingTopics selectedLanguage={selectedLanguages[0]} userCity={user?.city} />
-                          <DailyChallenges />
+                  <div className="flex-1 overflow-y-auto overscroll-contain">
+                    <div className="px-4 sm:px-5 py-4 sm:py-5">
+                      <Tabs defaultValue="trending" className="w-full h-full">
+                        <div className="border-b bg-white sticky top-0 z-10 px-3 sm:px-4 py-2 sm:py-3">
+                          <TabsList className="grid w-full grid-cols-4 h-11 sm:h-12 gap-1 sm:gap-1 bg-gray-50">
+                            <TabsTrigger
+                              value="trending"
+                              className="flex flex-col items-center justify-center py-1 sm:py-1 px-1.5 sm:px-2 text-[10px] sm:text-[11px] h-full"
+                            >
+                              <TrendingUp className="h-3 w-3 sm:h-3.5 sm:w-3.5 mb-0.5" />
+                              <span className="leading-none">Trends</span>
+                            </TabsTrigger>
+                            <TabsTrigger
+                              value="communities"
+                              className="flex flex-col items-center justify-center py-1 sm:py-1 px-1.5 sm:px-2 text-[10px] sm:text-[11px] h-full"
+                            >
+                              <Users className="h-3 w-3 sm:h-3.5 sm:w-3.5 mb-0.5" />
+                              <span className="leading-none">Groups</span>
+                            </TabsTrigger>
+                            <TabsTrigger
+                              value="events"
+                              className="flex flex-col items-center justify-center py-1 sm:py-1 px-1.5 sm:px-2 text-[10px] sm:text-[11px] h-full"
+                            >
+                              <Calendar className="h-3 w-3 sm:h-3.5 sm:w-3.5 mb-0.5" />
+                              <span className="leading-none">Events</span>
+                            </TabsTrigger>
+                            <TabsTrigger
+                              value="achievements"
+                              className="flex flex-col items-center justify-center py-1 sm:py-1 px-1.5 sm:px-2 text-[10px] sm:text-[11px] h-full"
+                            >
+                              <Award className="h-3 w-3 sm:h-3.5 sm:w-3.5 mb-0.5" />
+                              <span className="leading-none">Stats</span>
+                            </TabsTrigger>
+                          </TabsList>
+                        </div>
+
+                        <TabsContent value="trending" className="mt-0 space-y-4 sm:space-y-5">
+                          <div className="bg-gray-50 rounded-lg p-4 sm:p-5 border border-gray-100">
+                            <div className="min-h-[180px] sm:min-h-[200px]">
+                              <TrendingTopics selectedLanguage={selectedLanguages[0]} userCity={user?.city} />
+                            </div>
+                          </div>
+                          <div className="bg-gray-50 rounded-lg p-4 sm:p-5 border border-gray-100">
+                            <div className="min-h-[130px] sm:min-h-[150px]">
+                              <DailyChallenges />
+                            </div>
+                          </div>
                         </TabsContent>
 
-                        <TabsContent value="communities" className="mt-4 space-y-4">
-                          <CommunitySidebar />
-                          <RegionalLeaders />
+                        <TabsContent value="communities" className="mt-0 space-y-4">
+                          <div className="bg-gray-50 rounded-lg p-4 sm:p-5 border border-gray-100">
+                            <div className="min-h-[200px]">
+                              <CommunitySidebar />
+                            </div>
+                          </div>
+                          <div className="bg-gray-50 rounded-lg p-4 sm:p-5 border border-gray-100">
+                            <div className="min-h-[150px]">
+                              <RegionalLeaders />
+                            </div>
+                          </div>
                         </TabsContent>
 
-                        <TabsContent value="events" className="mt-4">
-                          <LocalEvents />
+                        <TabsContent value="events" className="mt-0">
+                          <div className="bg-gray-50 rounded-lg p-4 sm:p-5 border border-gray-100">
+                            <div className="min-h-[200px]">
+                              <LocalEvents />
+                            </div>
+                          </div>
                         </TabsContent>
 
-                        <TabsContent value="achievements" className="mt-4 space-y-4">
-                          <UserAchievements />
-                          <NotificationsPanel />
+                        <TabsContent value="achievements" className="mt-0 space-y-4">
+                          <div className="bg-gray-50 rounded-lg p-4 sm:p-5 border border-gray-100">
+                            <div className="min-h-[150px]">
+                              <UserAchievements />
+                            </div>
+                          </div>
+                          <div className="bg-gray-50 rounded-lg p-4 sm:p-5 border border-gray-100">
+                            <div className="min-h-[150px]">
+                              <NotificationsPanel />
+                            </div>
+                          </div>
                         </TabsContent>
-                      </div>
-                    </Tabs>
+                      </Tabs>
+                    </div>
                   </div>
                 </div>
               </SheetContent>
             </Sheet>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:gap-3">
-            <div className="bg-white rounded-lg p-3 text-center border min-h-[60px] flex flex-col justify-center">
-              <div className="text-lg font-bold text-orange-600">7</div>
-              <div className="text-[11px] text-gray-600 leading-tight">Day Streak</div>
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 md:gap-4">
+            <div className="bg-white rounded-lg p-3 sm:p-4 text-center border min-h-[60px] sm:min-h-[65px] flex flex-col justify-center">
+              <div className="text-lg sm:text-xl font-bold text-orange-600">7</div>
+              <div className="text-[11px] sm:text-xs text-gray-600 leading-tight">Day Streak</div>
             </div>
-            <div className="bg-white rounded-lg p-3 text-center border min-h-[60px] flex flex-col justify-center">
-              <div className="text-lg font-bold text-green-600">89</div>
-              <div className="text-[11px] text-gray-600 leading-tight">Total Likes</div>
+            <div className="bg-white rounded-lg p-3 sm:p-4 text-center border min-h-[60px] sm:min-h-[65px] flex flex-col justify-center">
+              <div className="text-lg sm:text-xl font-bold text-green-600">89</div>
+              <div className="text-[11px] sm:text-xs text-gray-600 leading-tight">Total Likes</div>
             </div>
-            <div className="bg-white rounded-lg p-3 text-center border min-h-[60px] flex flex-col justify-center">
-              <div className="text-lg font-bold text-blue-600">34</div>
-              <div className="text-[11px] text-gray-600 leading-tight">Comments</div>
+            <div className="bg-white rounded-lg p-3 sm:p-4 text-center border min-h-[60px] sm:min-h-[65px] flex flex-col justify-center">
+              <div className="text-lg sm:text-xl font-bold text-blue-600">34</div>
+              <div className="text-[11px] sm:text-xs text-gray-600 leading-tight">Comments</div>
             </div>
-            <div className="bg-white rounded-lg p-3 text-center border min-h-[60px] flex flex-col justify-center">
-              <div className="text-lg font-bold text-purple-600">3</div>
-              <div className="text-[11px] text-gray-600 leading-tight">Communities</div>
+            <div className="bg-white rounded-lg p-3 sm:p-4 text-center border min-h-[60px] sm:min-h-[65px] flex flex-col justify-center">
+              <div className="text-lg sm:text-xl font-bold text-purple-600">3</div>
+              <div className="text-[11px] sm:text-xs text-gray-600 leading-tight">Communities</div>
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-3 sm:space-y-4">
             {filteredPosts.map((post) => (
               <PostCard key={post.id} post={post} onPostUpdate={handlePostUpdate} />
             ))}
@@ -299,7 +339,7 @@ export function PostFeed() {
             )}
 
             {filteredPosts.length === 0 && !isLoading && (
-              <div className="text-center py-8 text-gray-500 bg-white rounded-lg">
+              <div className="text-center py-8 text-gray-500">
                 <p>No posts found for the selected language filters.</p>
                 <p className="text-sm mt-2">Try adjusting your language preferences.</p>
                 <Button variant="ghost" size="sm" onClick={handleRefresh} className="mt-3 text-orange-600">
@@ -331,51 +371,83 @@ export function PostFeed() {
               </SheetTrigger>
               <SheetContent side="right" className="w-96 p-0">
                 <div className="h-full flex flex-col">
-                  <div className="p-4 border-b">
-                    <h2 className="text-lg font-semibold">Discover</h2>
+                  <div className="p-4 border-b bg-gradient-to-r from-orange-50 to-orange-100">
+                    <h2 className="text-lg font-semibold text-orange-900">Discover</h2>
+                    <p className="text-sm text-orange-700 mt-1">Explore trending content and communities</p>
                   </div>
-                  <div className="flex-1 overflow-y-auto">
-                    <Tabs defaultValue="trending" className="w-full">
-                      <TabsList className="grid w-full grid-cols-4 m-4">
-                        <TabsTrigger value="trending">
-                          <TrendingUp className="h-4 w-4 mr-1" />
-                          Trends
-                        </TabsTrigger>
-                        <TabsTrigger value="communities">
-                          <Users className="h-4 w-4 mr-1" />
-                          Groups
-                        </TabsTrigger>
-                        <TabsTrigger value="events">
-                          <Calendar className="h-4 w-4 mr-1" />
-                          Events
-                        </TabsTrigger>
-                        <TabsTrigger value="achievements">
-                          <Award className="h-4 w-4 mr-1" />
-                          Stats
-                        </TabsTrigger>
-                      </TabsList>
 
-                      <div className="px-4 pb-4">
+                  <div className="flex-1 overflow-y-auto overscroll-contain">
+                    <div className="px-4 py-4">
+                      <Tabs defaultValue="trending" className="w-full">
+                        <div className="border-b bg-white sticky top-0 z-10 p-3">
+                          <TabsList className="grid w-full grid-cols-4 h-10">
+                            <TabsTrigger value="trending" className="text-xs">
+                              <TrendingUp className="h-3 w-3 mr-1" />
+                              Trends
+                            </TabsTrigger>
+                            <TabsTrigger value="communities" className="text-xs">
+                              <Users className="h-3 w-3 mr-1" />
+                              Groups
+                            </TabsTrigger>
+                            <TabsTrigger value="events" className="text-xs">
+                              <Calendar className="h-3 w-3 mr-1" />
+                              Events
+                            </TabsTrigger>
+                            <TabsTrigger value="achievements" className="text-xs">
+                              <Award className="h-3 w-3 mr-1" />
+                              Stats
+                            </TabsTrigger>
+                          </TabsList>
+                        </div>
+
                         <TabsContent value="trending" className="mt-0 space-y-4">
-                          <TrendingTopics selectedLanguage={selectedLanguages[0]} userCity={user?.city} />
-                          <DailyChallenges />
+                          <div className="bg-gray-50 rounded-lg p-4 border border-gray-100">
+                            <div className="min-h-[200px]">
+                              <TrendingTopics selectedLanguage={selectedLanguages[0]} userCity={user?.city} />
+                            </div>
+                          </div>
+                          <div className="bg-gray-50 rounded-lg p-4 border border-gray-100">
+                            <div className="min-h-[150px]">
+                              <DailyChallenges />
+                            </div>
+                          </div>
                         </TabsContent>
 
                         <TabsContent value="communities" className="mt-0 space-y-4">
-                          <CommunitySidebar />
-                          <RegionalLeaders />
+                          <div className="bg-gray-50 rounded-lg p-4 border border-gray-100">
+                            <div className="min-h-[200px]">
+                              <CommunitySidebar />
+                            </div>
+                          </div>
+                          <div className="bg-gray-50 rounded-lg p-4 border border-gray-100">
+                            <div className="min-h-[150px]">
+                              <RegionalLeaders />
+                            </div>
+                          </div>
                         </TabsContent>
 
                         <TabsContent value="events" className="mt-0">
-                          <LocalEvents />
+                          <div className="bg-gray-50 rounded-lg p-4 border border-gray-100">
+                            <div className="min-h-[200px]">
+                              <LocalEvents />
+                            </div>
+                          </div>
                         </TabsContent>
 
                         <TabsContent value="achievements" className="mt-0 space-y-4">
-                          <UserAchievements />
-                          <NotificationsPanel />
+                          <div className="bg-gray-50 rounded-lg p-4 border border-gray-100">
+                            <div className="min-h-[150px]">
+                              <UserAchievements />
+                            </div>
+                          </div>
+                          <div className="bg-gray-50 rounded-lg p-4 border border-gray-100">
+                            <div className="min-h-[150px]">
+                              <NotificationsPanel />
+                            </div>
+                          </div>
                         </TabsContent>
-                      </div>
-                    </Tabs>
+                      </Tabs>
+                    </div>
                   </div>
                 </div>
               </SheetContent>
@@ -406,25 +478,8 @@ export function PostFeed() {
               <PostCard key={post.id} post={post} onPostUpdate={handlePostUpdate} />
             ))}
 
-            {isLoadingMore && (
-              <div className="flex items-center justify-center py-4 bg-white rounded-lg border">
-                <RefreshCw className="h-4 w-4 animate-spin mr-2 text-orange-600" />
-                <span className="text-sm text-gray-600">Loading more posts...</span>
-              </div>
-            )}
-
-            {!hasMore && filteredPosts.length > 0 && (
-              <div className="text-center py-6 text-gray-500 bg-white rounded-lg border">
-                <p className="text-sm">You've reached the end of your feed</p>
-                <Button variant="ghost" size="sm" onClick={handleRefresh} className="mt-2 text-orange-600">
-                  <RefreshCw className="h-4 w-4 mr-2" />
-                  Refresh for new posts
-                </Button>
-              </div>
-            )}
-
             {filteredPosts.length === 0 && !isLoading && (
-              <div className="text-center py-8 text-gray-500 bg-white rounded-lg">
+              <div className="text-center py-8 text-gray-500">
                 <p>No posts found for the selected language filters.</p>
                 <p className="text-sm mt-2">Try adjusting your language preferences.</p>
                 <Button variant="ghost" size="sm" onClick={handleRefresh} className="mt-3 text-orange-600">
